@@ -15,6 +15,11 @@ def validate(text):
     assert 1 <= len(text) <= 1000, f"recipe must be 1-1000 chars, got {len(text)}"
     assert text == text.strip(), "recipe must not have leading/trailing whitespace"
     assert text.count("Ayam Geprek") >= 1, "recipe must name its dish"
+    # a real recipe carries amounts: at least one number and one unit
+    assert any(ch.isdigit() for ch in text), "recipe must include amounts"
+    assert any(u in text for u in (" g ", " tbsp", " tsp", " ml ", "°C")), \
+        "recipe must include measurement units"
+    assert "TODO" not in text and "XXX" not in text, "recipe must be finished text"
 
 
 def main():
